@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paper Trading Ops Dashboard</title>
+    <link rel="stylesheet" href="/dashboard/styles.css?v=20260414c" />
+  </head>
+  <body>
+    <div class="shell">
+        <header class="top-bar">
+          <div class="metric-card"><span>Total Balance</span><strong id="totalBalance">-</strong></div>
+          <div class="metric-card"><span>Unrealized PnL</span><strong id="unrealizedPnl">-</strong></div>
+          <div class="metric-card"><span>Realized PnL</span><strong id="realizedPnl">-</strong></div>
+          <div class="metric-card"><span>Daily PnL</span><strong id="dailyPnl">-</strong></div>
+          <div class="metric-card"><span>Open Positions</span><strong id="openPositions">-</strong></div>
+          <div class="metric-card"><span>Trading Mode</span><strong id="tradingMode">-</strong></div>
+          <div class="metric-card"><span>System State</span><strong id="systemState">-</strong></div>
+          <div class="metric-card"><span>Market State</span><strong id="marketState">-</strong></div>
+        </header>
+
+      <main class="grid">
+        <section class="panel panel-left">
+          <div class="panel-title">Signal Queue</div>
+          <div id="candidateSummary" class="stats compact-stack"></div>
+          <div id="candidateList" class="list"></div>
+        </section>
+
+        <section class="panel panel-center">
+          <div class="panel-title">Execution Monitor</div>
+          <div class="chart-toolbar">
+            <div class="chart-tabs" id="chartTabs"></div>
+            <div class="chart-picker-wrap">
+              <label class="chart-picker-label" for="symbolPicker">All Symbols</label>
+              <select id="symbolPicker" class="symbol-picker"></select>
+            </div>
+          </div>
+          <div class="live-strip" id="liveStrip"></div>
+          <div class="chart-placeholder">
+            <div class="chart-stage">
+              <div id="tvChart" class="tv-box">Loading TradingView chart...</div>
+            </div>
+            <div id="chartLevels" class="chart-levels"></div>
+            <div class="overlay-grid" id="overlayInfo"></div>
+          </div>
+        </section>
+
+        <section class="panel panel-right">
+          <div class="panel-title">Position Control</div>
+          <div id="riskBanner" class="risk-banner"></div>
+          <div id="modeSwitch" class="mode-switch"></div>
+          <div id="positionList" class="list"></div>
+        </section>
+
+        <section class="panel panel-bottom">
+          <div class="panel-title">Ops Review</div>
+          <div class="bottom-tabs" id="bottomTabs">
+            <button type="button" class="tab active" data-view="history">History</button>
+            <button type="button" class="tab" data-view="events">Events</button>
+            <button type="button" class="tab" data-view="decisions">Decisions</button>
+            <button type="button" class="tab" data-view="performance">Performance</button>
+          </div>
+          <div class="bottom-panels">
+            <section class="view-panel active" id="view-history">
+              <div class="section-toolbar">
+                <div class="section-toolbar-title">최근순</div>
+                <div class="section-toolbar-meta" id="historyStatus">-</div>
+              </div>
+              <div id="tradeHistory" class="table-list"></div>
+            </section>
+            <section class="view-panel" id="view-events">
+              <div id="eventLogs" class="table-list"></div>
+            </section>
+            <section class="view-panel" id="view-decisions">
+              <div id="decisionLogs" class="table-list"></div>
+            </section>
+            <section class="view-panel" id="view-performance">
+              <div class="performance-grid">
+                <div id="performance" class="stats"></div>
+                <div id="exposures" class="stats"></div>
+                <div id="lossAnalysis" class="stats"></div>
+                <div id="autopilotStatus" class="stats"></div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/dashboard/data.js?view=live"></script>
+    <script src="https://s3.tradingview.com/tv.js"></script>
+    <script src="/dashboard/app.js?v=20260414c"></script>
+  </body>
+</html>
